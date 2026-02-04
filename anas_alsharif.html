@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أنس الشريف - Anas Al-Sharif</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;500;700;900&display=swap" rel="stylesheet">
+
+<style>
+    :root {
+        --gold: #b38b6d;
+        --gold-light: #d4af7f;
+        --dark-bg: #121212;
+        --card-bg: #1e1e1e;
+        --trans-bg: #2a2a2a;
+        --text-white: #ffffff;
+        --text-gray: #cccccc;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        font-family: 'Cairo', sans-serif;
+        background-color: var(--dark-bg);
+        color: var(--text-white);
+        line-height: 1.7;
+        overflow-x: hidden;
+    }
+/* تنسيق الهيدر المحدث */
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 30px;
+        background: rgba(18, 18, 18, 0.95);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(179, 139, 109, 0.2);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+
+    .nav-buttons {
+        display: flex;
+        gap: 12px;
+    }
+
+    .back-btn {
+        text-decoration: none;
+        color: var(--gold);
+        border: 1px solid var(--gold);
+        padding: 6px 18px;
+        border-radius: 50px;
+        transition: 0.3s;
+        font-weight: 700;
+        font-size: 0.85rem;
+        white-space: nowrap;
+    }
+
+    .back-btn.en-link {
+        direction: ltr;
+        font-family: sans-serif;
+        border-color: var(--gold-light);
+        color: var(--gold-light);
+    }
+
+    .back-btn:hover {
+        background: var(--gold);
+        color: white;
+        box-shadow: 0 0 15px rgba(179, 139, 109, 0.4);
+    }
+    /* الحاوية الرئيسية */
+    .container {
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
+
+    /* قسم المقدمة */
+    .profile-hero {
+        text-align: center;
+        margin-bottom: 50px;
+        animation: fadeDown 1s ease;
+    }
+
+    .profile-img-wrapper {
+        position: relative;
+        width: 220px;
+        height: 220px;
+        margin: 0 auto 25px;
+    }
+
+    .profile-img-wrapper::before {
+        content: '';
+        position: absolute;
+        inset: -5px;
+        border-radius: 50%;
+        background: linear-gradient(45deg, var(--gold), transparent, var(--gold-light));
+        animation: spin 10s linear infinite;
+        z-index: -1;
+    }
+
+    .profile-img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid var(--dark-bg);
+    }
+
+    .name-title {
+        font-size: 2.8rem;
+        font-weight: 900;
+        color: var(--gold-light);
+        margin-bottom: 5px;
+    }
+
+    .tagline-ar { font-size: 1.3rem; font-weight: 600; color: white; }
+    .tagline-en { font-size: 1.1rem; color: var(--gold); direction: ltr; font-style: italic;}
+
+    /* المحتوى */
+    .content-card {
+        background: var(--card-bg);
+        border-radius: 25px;
+        padding: 45px;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        border: 1px solid rgba(255,255,255,0.05);
+        animation: fadeUp 1s ease 0.3s backwards;
+    }
+
+    /* العناوين المدمجة */
+    .combined-title {
+        display: flex;
+        align-items: baseline;
+        gap: 15px;
+        margin: 35px 0 15px 0;
+        border-bottom: 2px solid rgba(179, 139, 109, 0.3);
+        padding-bottom: 8px;
+    }
+
+    .title-ar { font-size: 1.7rem; color: var(--gold); font-weight: 800; }
+    .title-separator { color: var(--text-gray); font-size: 1.3rem; }
+    .title-en { font-size: 1.3rem; color: var(--gold-light); direction: ltr; font-weight: 600;}
+
+    /* النصوص */
+    .ar-text {
+        font-size: 1.15rem;
+        margin-bottom: 12px;
+        color: var(--text-white);
+        text-align: justify;
+    }
+
+    .en-block {
+        background: var(--trans-bg);
+        padding: 18px 22px;
+        border-radius: 12px;
+        border-left: 4px solid var(--gold-light);
+        direction: ltr;
+        text-align: left;
+        color: var(--text-gray);
+        font-size: 1.05rem;
+        margin-bottom: 25px;
+    }
+
+    /* الاقتباسات */
+    .quote-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        margin: 45px 0;
+    }
+
+    .quote-box {
+        padding: 22px;
+        background: rgba(179, 139, 109, 0.12);
+        border-radius: 15px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+    }
+
+    .quote-box.ar { border-right: 4px solid var(--gold); }
+    .quote-box.en { border-left: 4px solid var(--gold-light); direction: ltr; text-align: left; font-style: italic; color: var(--text-gray);}
+    
+    .footer-note {
+        text-align: center;
+        margin-top: 50px;
+        padding-top: 30px;
+        border-top: 1px solid rgba(255,255,255,0.1);
+        font-size: 1.1rem;
+        color: var(--gold);
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 768px) {
+        .name-title { font-size: 2rem; }
+        .content-card { padding: 25px; }
+        .quote-container { grid-template-columns: 1fr; }
+        .combined-title { flex-direction: column; gap: 5px; }
+        .title-separator { display: none; }
+    }
+</style>
+</head>
+<body>
+<div class="header">
+        <div class="nav-buttons">
+            <a href="page1.html" class="back-btn"> المعرض </a>
+            <a href="page1.en.html" class="back-btn en-link"> Gallery </a>
+        </div>
+        <div style="color: var(--gold); font-weight: 800; font-size: 1.1rem; letter-spacing: 1px;">الذاكرة الفلسطينية</div>
+    </div>
+
+    <div class="container">
+        <div class="profile-hero">
+            <div class="profile-img-wrapper">
+                <img src="anas.png" alt="أنس الشريف" class="profile-img">
+            </div>
+            <h1 class="name-title">أنس جمال الشريف</h1>
+            <h2 class="name-title" style="font-size: 1.8rem; margin-top: -10px;">Anas Jamal Al-Sharif</h2>
+            <p class="tagline-ar">"عين العالم على شمال غزة المحاصر"</p>
+            <p class="tagline-en">"The World's Eye on Besieged Northern Gaza"</p>
+        </div>
+
+        <div class="content-card">
+            
+            <div class="combined-title">
+                <span class="title-ar">صوت من قلب الحصار</span>
+                <span class="title-separator">|</span>
+                <span class="title-en">Voice of the Siege</span>
+            </div>
+            <p class="ar-text">
+                صحفي فلسطيني يعمل مراسلاً لقناة الجزيرة في شمال قطاع غزة. برز اسم أنس الشريف كأحد أهم الشهود العيان على الأحداث الكارثية في الشمال ومخيم جباليا، حيث رفض مغادرة المنطقة رغم أوامر الإخلاء، واختار البقاء لنقل معاناة الناس تحت القصف والجوع.
+            </p>
+            <div class="en-block">
+                A Palestinian journalist working as a correspondent for Al Jazeera in northern Gaza. Anas Al-Sharif emerged as one of the most vital witnesses to the catastrophic events in the north and Jabalia camp, refusing to leave despite evacuation orders to document the suffering under bombardment and famine.
+            </div>
+
+            <div class="combined-title">
+                <span class="title-ar">ضريبة الحقيقة</span>
+                <span class="title-separator">|</span>
+                <span class="title-en">The Price of Truth</span>
+            </div>
+            <p class="ar-text">
+                دفع أنس ثمناً شخصياً باهظاً مقابل أمانته المهنية، حيث استهدف الاحتلال منزل عائلته في جباليا مما أدى إلى استشهاد والده. في مشهد هز العالم، ظهر أنس على الشاشة ليغطي الخبر بعد ساعات قليلة من دفن والده، مؤكداً استمراره في الرسالة.
+            </p>
+            <div class="en-block">
+                Anas paid a heavy personal price for his professional integrity; his family home in Jabalia was targeted, leading to the martyrdom of his father. In a scene that moved the world, Anas appeared on screen to report just hours after burying his father, vowing to continue his mission.
+            </div>
+
+            <div class="quote-container">
+                <div class="quote-box ar">
+                    "التغطية مستمرة.. سنبقى ننقل وجع الناس ومعاناتهم مهما كان الثمن ومهما زادت التهديدات."
+                </div>
+                <div class="quote-box en">
+                    "The coverage continues.. we will remain here to convey the pain of the people, no matter the cost or the threats."
+                </div>
+            </div>
+
+            <div class="combined-title">
+                <span class="title-ar">الأهمية الميدانية</span>
+                <span class="title-separator">|</span>
+                <span class="title-en">Field Significance</span>
+            </div>
+            <p class="ar-text">
+                يعتبر أنس حالياً المصدر الرئيسي للخبر من شمال غزة للعديد من الوكالات الدولية. وثق بكاميرته حصار المستشفيات، والمجازر، وحرب التجويع، مساهماً في كسر العزلة الإعلامية التي حاول الاحتلال فرضها على شمال القطاع.
+            </p>
+            <div class="en-block">
+                Anas is currently considered the primary source of news from northern Gaza for many international agencies. His camera documented hospital sieges, massacres, and the starvation war, helping to break the media isolation imposed on the northern Gaza Strip.
+            </div>
+
+            <div class="footer-note">
+                أنس الشريف.. شاهد لا يغيب وصوت لا ينكسر.
+                <br>
+                <span style="direction: ltr; display: block; font-size: 0.95rem; color: var(--text-gray); margin-top: 5px;">Anas Al-Sharif.. a witness who never falters and a voice that never breaks.</span>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

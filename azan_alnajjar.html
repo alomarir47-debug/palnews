@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رزان النجار - Razan Al-Najjar</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;500;700;900&display=swap" rel="stylesheet">
+
+<style>
+    :root {
+        --gold: #b38b6d;
+        --gold-light: #d4af7f;
+        --dark-bg: #121212;
+        --card-bg: #1e1e1e;
+        --trans-bg: #2a2a2a;
+        --text-white: #ffffff;
+        --text-gray: #cccccc;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        font-family: 'Cairo', sans-serif;
+        background-color: var(--dark-bg);
+        color: var(--text-white);
+        line-height: 1.7;
+        overflow-x: hidden;
+    }
+
+    /* تنسيق الهيدر */
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 30px;
+        background: rgba(18, 18, 18, 0.95);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(179, 139, 109, 0.2);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+
+    .nav-buttons {
+        display: flex;
+        gap: 12px;
+    }
+
+    .back-btn {
+        text-decoration: none;
+        color: var(--gold);
+        border: 1px solid var(--gold);
+        padding: 6px 18px;
+        border-radius: 50px;
+        transition: 0.3s;
+        font-weight: 700;
+        font-size: 0.85rem;
+        white-space: nowrap;
+    }
+
+    .back-btn.en-link {
+        direction: ltr;
+        font-family: sans-serif;
+        border-color: var(--gold-light);
+        color: var(--gold-light);
+    }
+
+    .back-btn:hover {
+        background: var(--gold);
+        color: white;
+    }
+
+    /* الحاوية الرئيسية */
+    .container {
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
+
+    /* قسم المقدمة مع الصورة */
+    .profile-hero {
+        text-align: center;
+        margin-bottom: 50px;
+        animation: fadeDown 1s ease;
+    }
+
+    .profile-img-wrapper {
+        position: relative;
+        width: 220px;
+        height: 220px;
+        margin: 0 auto 25px;
+    }
+
+    .profile-img-wrapper::before {
+        content: '';
+        position: absolute;
+        inset: -5px;
+        border-radius: 50%;
+        background: linear-gradient(45deg, var(--gold), transparent, var(--gold-light));
+        animation: spin 10s linear infinite;
+        z-index: -1;
+    }
+
+    .profile-img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid var(--dark-bg);
+    }
+
+    .name-title {
+        font-size: 2.8rem;
+        font-weight: 900;
+        color: var(--gold-light);
+        margin-bottom: 5px;
+    }
+
+    .tagline-ar { font-size: 1.3rem; font-weight: 600; color: white; }
+    .tagline-en { font-size: 1.1rem; color: var(--gold); direction: ltr; font-style: italic;}
+
+    /* المحتوى */
+    .content-card {
+        background: var(--card-bg);
+        border-radius: 25px;
+        padding: 45px;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        border: 1px solid rgba(255,255,255,0.05);
+        animation: fadeUp 1s ease 0.3s backwards;
+    }
+
+    /* العناوين المدمجة */
+    .combined-title {
+        display: flex;
+        align-items: baseline;
+        gap: 15px;
+        margin: 35px 0 15px 0;
+        border-bottom: 2px solid rgba(179, 139, 109, 0.3);
+        padding-bottom: 8px;
+    }
+
+    .title-ar { font-size: 1.7rem; color: var(--gold); font-weight: 800; }
+    .title-separator { color: var(--text-gray); font-size: 1.3rem; }
+    .title-en { font-size: 1.3rem; color: var(--gold-light); direction: ltr; font-weight: 600;}
+
+    /* النصوص */
+    .ar-text {
+        font-size: 1.15rem;
+        margin-bottom: 12px;
+        color: var(--text-white);
+        text-align: justify;
+    }
+
+    .en-block {
+        background: var(--trans-bg);
+        padding: 18px 22px;
+        border-radius: 12px;
+        border-left: 4px solid var(--gold-light);
+        direction: ltr;
+        text-align: left;
+        color: var(--text-gray);
+        font-size: 1.05rem;
+        margin-bottom: 25px;
+    }
+
+    /* الاقتباسات */
+    .quote-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        margin: 45px 0;
+    }
+
+    .quote-box {
+        padding: 22px;
+        background: rgba(179, 139, 109, 0.12);
+        border-radius: 15px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+    }
+
+    .quote-box.ar { border-right: 4px solid var(--gold); }
+    .quote-box.en { border-left: 4px solid var(--gold-light); direction: ltr; text-align: left; font-style: italic; color: var(--text-gray);}
+    
+    .footer-note {
+        text-align: center;
+        margin-top: 50px;
+        padding-top: 30px;
+        border-top: 1px solid rgba(255,255,255,0.1);
+        font-size: 1.1rem;
+        color: var(--gold);
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 768px) {
+        .name-title { font-size: 2rem; }
+        .content-card { padding: 25px; }
+        .quote-container { grid-template-columns: 1fr; }
+        .combined-title { flex-direction: column; gap: 5px; }
+        .title-separator { display: none; }
+    }
+</style>
+</head>
+<body>
+    <div class="header">
+        <div class="nav-buttons">
+            <a href="page1.html" class="back-btn"> المعرض </a>
+            <a href="page1.en.html" class="back-btn en-link"> Gallery </a>
+        </div>
+        <div style="color: var(--gold); font-weight: 800; font-size: 1.1rem; letter-spacing: 1px;">الذاكرة الفلسطينية</div>
+    </div>
+
+    <div class="container">
+        <div class="profile-hero">
+            <div class="profile-img-wrapper">
+                <img src="razan.png" alt="رزان النجار" class="profile-img">
+            </div>
+            <h1 class="name-title">رزان النجار</h1>
+            <h2 class="name-title" style="font-size: 1.8rem; margin-top: -10px;">Razan Al-Najjar</h2>
+            <p class="tagline-ar">"ملاك الرحمة وشهيدة العمل الإنساني"</p>
+            <p class="tagline-en">"The Angel of Mercy and Martyr of Humanitarian Work"</p>
+        </div>
+
+        <div class="content-card">
+            
+            <div class="combined-title">
+                <span class="title-ar">شابة من أجل الحياة</span>
+                <span class="title-separator">|</span>
+                <span class="title-en">A Young Life for Others</span>
+            </div>
+            <p class="ar-text">
+                ولدت رزان النجار عام 1997 في بلدة خزاعة بمدينة خان يونس جنوب قطاع غزة. رغم صغر سنها وقلة الإمكانيات، اختارت أن تتطوع كمسعفة ميدانية لإنقاذ حياة الجرحى، لتصبح أصغر متطوعة في الطواقم الطبية خلال مسيرات العودة الكبرى، مجسدةً أسمى معاني التضحية والإنسانية.
+            </p>
+            <div class="en-block">
+                Razan Al-Najjar was born in 1997 in the town of Khuza'a, Khan Yunis, in the southern Gaza Strip. Despite her young age and limited resources, she chose to volunteer as a field paramedic to save the lives of the wounded, becoming the youngest volunteer in medical teams during the Great March of Return, embodying the highest meanings of sacrifice and humanity.
+            </div>
+
+            <div class="combined-title">
+                <span class="title-ar">رصاصة في صدر الرحمة</span>
+                <span class="title-separator">|</span>
+                <span class="title-en">A Bullet Through Mercy</span>
+            </div>
+            <p class="ar-text">
+                في الأول من يونيو 2018، وأثناء قيامها بواجبها الإنساني في إسعاف المصابين قرب السياج الحدودي، استهدفها قناص إسرائيلي برصاصة مباشرة في الصدر، رغم ارتداؤها معطفها الأبيض ورفع يديها كإشارة طبية واضحة. سقطت رزان وهي تحاول إنقاذ غيرها، لتصبح أيقونة عالمية للتحدي الفلسطيني والانتهاكات التي تتعرض لها الطواقم الطبية.
+            </p>
+            <div class="en-block">
+                On June 1, 2018, while performing her humanitarian duty assisting the injured near the border fence, she was targeted by an Israeli sniper with a direct shot to the chest, despite wearing her white medical coat and raising her hands as a clear medical signal. Razan fell while trying to save others, becoming a global icon for Palestinian defiance and the violations faced by medical personnel.
+            </div>
+
+            <div class="quote-container">
+                <div class="quote-box ar">
+                    "بدي أكون المسعفة اللي بتنقذ الكل، مش خايفة من الموت، روحي مش أغلى من روح شعبي."
+                </div>
+                <div class="quote-box en">
+                    "I want to be the paramedic who saves everyone. I'm not afraid of death; my soul is not more precious than my people's."
+                </div>
+            </div>
+
+            <div class="combined-title">
+                <span class="title-ar">الإرث الباقي</span>
+                <span class="title-separator">|</span>
+                <span class="title-en">The Eternal Legacy</span>
+            </div>
+            <p class="ar-text">
+                تركت رزان خلفها قصة ملهمة لكل شاب وفتاة فلسطينية. أصبحت صورتها بالمعطف الأبيض الملطخ بالدماء رمزاً عالمياً، وأُطلق اسمها على العديد من المراكز الطبية والمبادرات الإنسانية، لتظل ذكراها شاهدة على شجاعة المرأة الفلسطينية التي تواجه الموت بروح العطاء.
+            </p>
+            <div class="en-block">
+                Razan left behind an inspirational story for every young Palestinian man and woman. Her image in the blood-stained white coat became a global symbol, and her name was given to many medical centers and humanitarian initiatives, keeping her memory alive as a testament to the courage of Palestinian women who face death with a spirit of giving.
+            </div>
+
+            <div class="footer-note">
+                رزان النجار.. لم يرحل المعطف الأبيض، بل أصبح راية.
+                <br>
+                <span style="direction: ltr; display: block; font-size: 0.95rem; color: var(--text-gray); margin-top: 5px;">Razan Al-Najjar.. The white coat didn't depart; it became a flag.</span>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

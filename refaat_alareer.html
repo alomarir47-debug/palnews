@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رفعت العرعير - Refaat Alareer</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;500;700;900&display=swap" rel="stylesheet">
+
+<style>
+    :root {
+        --gold: #b38b6d;
+        --gold-light: #d4af7f;
+        --dark-bg: #121212;
+        --card-bg: #1e1e1e;
+        --trans-bg: #2a2a2a;
+        --text-white: #ffffff;
+        --text-gray: #cccccc;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        font-family: 'Cairo', sans-serif;
+        background-color: var(--dark-bg);
+        color: var(--text-white);
+        line-height: 1.7;
+        overflow-x: hidden;
+    }
+
+    /* تنسيق الهيدر */
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 30px;
+        background: rgba(18, 18, 18, 0.95);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(179, 139, 109, 0.2);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+
+    .nav-buttons {
+        display: flex;
+        gap: 12px;
+    }
+
+    .back-btn {
+        text-decoration: none;
+        color: var(--gold);
+        border: 1px solid var(--gold);
+        padding: 6px 18px;
+        border-radius: 50px;
+        transition: 0.3s;
+        font-weight: 700;
+        font-size: 0.85rem;
+        white-space: nowrap;
+    }
+
+    .back-btn.en-link {
+        direction: ltr;
+        font-family: sans-serif;
+        border-color: var(--gold-light);
+        color: var(--gold-light);
+    }
+
+    .back-btn:hover {
+        background: var(--gold);
+        color: white;
+    }
+
+    /* الحاوية الرئيسية */
+    .container {
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
+
+    /* قسم المقدمة مع الصورة */
+    .profile-hero {
+        text-align: center;
+        margin-bottom: 50px;
+        animation: fadeDown 1s ease;
+    }
+
+    .profile-img-wrapper {
+        position: relative;
+        width: 220px;
+        height: 220px;
+        margin: 0 auto 25px;
+    }
+
+    .profile-img-wrapper::before {
+        content: '';
+        position: absolute;
+        inset: -5px;
+        border-radius: 50%;
+        background: linear-gradient(45deg, var(--gold), transparent, var(--gold-light));
+        animation: spin 10s linear infinite;
+        z-index: -1;
+    }
+
+    .profile-img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid var(--dark-bg);
+    }
+
+    .name-title {
+        font-size: 2.8rem;
+        font-weight: 900;
+        color: var(--gold-light);
+        margin-bottom: 5px;
+    }
+
+    .tagline-ar { font-size: 1.3rem; font-weight: 600; color: white; }
+    .tagline-en { font-size: 1.1rem; color: var(--gold); direction: ltr; font-style: italic;}
+
+    /* المحتوى */
+    .content-card {
+        background: var(--card-bg);
+        border-radius: 25px;
+        padding: 45px;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        border: 1px solid rgba(255,255,255,0.05);
+        animation: fadeUp 1s ease 0.3s backwards;
+    }
+
+    /* العناوين المدمجة */
+    .combined-title {
+        display: flex;
+        align-items: baseline;
+        gap: 15px;
+        margin: 35px 0 15px 0;
+        border-bottom: 2px solid rgba(179, 139, 109, 0.3);
+        padding-bottom: 8px;
+    }
+
+    .title-ar { font-size: 1.7rem; color: var(--gold); font-weight: 800; }
+    .title-separator { color: var(--text-gray); font-size: 1.3rem; }
+    .title-en { font-size: 1.3rem; color: var(--gold-light); direction: ltr; font-weight: 600;}
+
+    /* النصوص */
+    .ar-text {
+        font-size: 1.15rem;
+        margin-bottom: 12px;
+        color: var(--text-white);
+        text-align: justify;
+    }
+
+    .en-block {
+        background: var(--trans-bg);
+        padding: 18px 22px;
+        border-radius: 12px;
+        border-left: 4px solid var(--gold-light);
+        direction: ltr;
+        text-align: left;
+        color: var(--text-gray);
+        font-size: 1.05rem;
+        margin-bottom: 25px;
+    }
+
+    /* الاقتباسات */
+    .quote-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        margin: 45px 0;
+    }
+
+    .quote-box {
+        padding: 22px;
+        background: rgba(179, 139, 109, 0.12);
+        border-radius: 15px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+    }
+
+    .quote-box.ar { border-right: 4px solid var(--gold); }
+    .quote-box.en { border-left: 4px solid var(--gold-light); direction: ltr; text-align: left; font-style: italic; color: var(--text-gray);}
+    
+    .footer-note {
+        text-align: center;
+        margin-top: 50px;
+        padding-top: 30px;
+        border-top: 1px solid rgba(255,255,255,0.1);
+        font-size: 1.1rem;
+        color: var(--gold);
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 768px) {
+        .name-title { font-size: 2rem; }
+        .content-card { padding: 25px; }
+        .quote-container { grid-template-columns: 1fr; }
+        .combined-title { flex-direction: column; gap: 5px; }
+        .title-separator { display: none; }
+    }
+</style>
+</head>
+<body>
+    <div class="header">
+        <div class="nav-buttons">
+            <a href="page1.html" class="back-btn"> المعرض </a>
+            <a href="page1.en.html" class="back-btn en-link"> Gallery </a>
+        </div>
+        <div style="color: var(--gold); font-weight: 800; font-size: 1.1rem; letter-spacing: 1px;">الذاكرة الفلسطينية</div>
+    </div>
+
+    <div class="container">
+        <div class="profile-hero">
+            <div class="profile-img-wrapper">
+                <img src="rf.png" alt="رفعت العرعير" class="profile-img">
+            </div>
+            <h1 class="name-title">رفعت العرعير</h1>
+            <h2 class="name-title" style="font-size: 1.8rem; margin-top: -10px;">Refaat Alareer</h2>
+            <p class="tagline-ar">"أستاذ الأدب وصاحب الحكاية التي لن تموت"</p>
+            <p class="tagline-en">"The Literature Professor and Author of the Tale That Won't Die"</p>
+        </div>
+
+        <div class="content-card">
+            
+            <div class="combined-title">
+                <span class="title-ar">مربي الأجيال والمثقف</span>
+                <span class="title-separator">|</span>
+                <span class="title-en">Educator and Intellectual</span>
+            </div>
+            <p class="ar-text">
+                كان رفعت العرعير أستاذاً للأدب الإنجليزي في الجامعة الإسلامية بغزة. لم يكن مجرد أكاديمي، بل كان مرشداً لمئات الكتاب الشباب في غزة، حيث ساهم في تأسيس مشروع "لسنا أرقاماً" (We Are Not Numbers) لتمكين الشباب من سرد قصصهم للعالم باللغة الإنجليزية، مؤمناً بأن "الكلمة هي فعل مقاومة".
+            </p>
+            <div class="en-block">
+                Refaat Alareer was a professor of English literature at the Islamic University of Gaza. He was not just an academic but a mentor to hundreds of young writers in Gaza. He co-founded the project "We Are Not Numbers" to empower youth to tell their stories to the world in English, believing that "The word is an act of resistance."
+            </div>
+
+            <div class="combined-title">
+                <span class="title-ar">إذا توجب علي أن أموت</span>
+                <span class="title-separator">|</span>
+                <span class="title-en">If I Must Die</span>
+            </div>
+            <p class="ar-text">
+                اشتهر رفعت عالمياً بقصيدته "إذا توجب علي أن أموت"، التي كتبها قبل استشهاده بفترة وجيزة وتُرجمت إلى عشرات اللغات. القصيدة التي تعبر عن الأمل والتضحية، أصبحت صرخة مدوية في التظاهرات العالمية المطالبة بالعدالة لفلسطين، حيث أوصى فيها بأن يظل موته حكاية تجلب الأمل.
+            </p>
+            <div class="en-block">
+                Refaat gained global fame for his poem "If I Must Die," written shortly before his martyrdom and translated into dozens of languages. The poem, expressing hope and sacrifice, became a resounding cry in global demonstrations demanding justice for Palestine, in which he willed that his death remains a tale that brings hope.
+            </div>
+
+            <div class="quote-container">
+                <div class="quote-box ar">
+                    "إذا توجب علي أن أموت، فليكن موتي حكاية.. فليبع أشيائي من يحيون بعدي، ويشتروا قطعة قماش وخيوطاً، ويصنعوا منها طائرة ورقية."
+                </div>
+                <div class="quote-box en">
+                    "If I must die, you must live to tell my story... If I must die, let it bring hope, let it be a tale."
+                </div>
+            </div>
+
+            <div class="combined-title">
+                <span class="title-ar">الشهادة والبقاء</span>
+                <span class="title-separator">|</span>
+                <span class="title-en">Martyrdom and Immortality</span>
+            </div>
+            <p class="ar-text">
+                في ديسمبر 2023، استشهد رفعت العرعير في غارة جوية استهدفت منزل شقيقته، ليرحل مع عدة أفراد من عائلته. رغم غيابه الجسدي، تظل كلماته حية في كل طائرة ورقية تُرفع في سماء العالم، وفي كل قلم شاب تعلم منه كيف يحول الألم إلى أدب إنساني خالد.
+            </p>
+            <div class="en-block">
+                In December 2023, Refaat Alareer was martyred in an airstrike targeting his sister's home, passing away along with several family members. Despite his physical absence, his words remain alive in every kite raised in the sky, and in every young pen that learned from him how to turn pain into eternal human literature.
+            </div>
+
+            <div class="footer-note">
+                رفعت العرعير.. الحكاية التي أصبحت طائرة ورقية في سماء الحرية.
+                <br>
+                <span style="direction: ltr; display: block; font-size: 0.95rem; color: var(--text-gray); margin-top: 5px;">Refaat Alareer.. The tale that became a kite in the sky of freedom.</span>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

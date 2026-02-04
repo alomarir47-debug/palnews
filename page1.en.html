@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heroes of the Story - Palestine</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<style>
+    :root {
+        --gold: #b38b6d;
+        --gold-light: #d4af7f;
+        --dark-bg: #121212;
+        --text-white: #ffffff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        font-family: 'Cairo', sans-serif;
+        background-color: var(--dark-bg);
+        color: var(--text-white);
+        min-height: 100vh;
+        overflow-x: hidden;
+    }
+
+    body::before {
+        content: '';
+        position: absolute;
+        width: 100%; height: 100%;
+        background: url("first.png") no-repeat center center fixed;
+        background-size: cover;
+        opacity: 0.1; z-index: -1;
+        filter: grayscale(100%);
+    }
+
+    /* --- Header --- */
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 40px;
+        background: rgba(0,0,0,0.5);
+        backdrop-filter: blur(10px);
+        position: sticky; top: 0; z-index: 1000;
+        animation: fadeDown 1s ease;
+    }
+
+    .nav-links { display: flex; gap: 15px; align-items: center; }
+
+    .btn-nav {
+        text-decoration: none;
+        color: var(--gold);
+        border: 1px solid var(--gold);
+        padding: 8px 20px;
+        border-radius: 50px;
+        transition: 0.3s;
+        font-weight: bold;
+        font-size: 0.9rem;
+    }
+
+    .btn-nav:hover { background: var(--gold); color: white; box-shadow: 0 0 15px rgba(179, 139, 109, 0.4); }
+
+    .btn-news {
+        background: var(--gold);
+        color: white !important;
+    }
+
+    .logo img { width: 60px; filter: drop-shadow(0 0 5px var(--gold)); }
+
+    .page-title {
+        text-align: center;
+        font-size: 3rem;
+        margin: 40px 0;
+        color: var(--gold-light);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        animation: fadeUp 1s ease backwards;
+    }
+
+    /* --- Gallery Grid --- */
+    .gallery {
+        display: flex; flex-wrap: wrap; justify-content: center;
+        gap: 25px; padding: 20px; max-width: 1400px; margin: 0 auto 80px;
+    }
+
+    .card {
+        position: relative; width: 280px; height: 380px;
+        border-radius: 15px; overflow: hidden; cursor: pointer;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        transition: 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+        border: 1px solid rgba(255,255,255,0.1);
+        animation: fadeUp 0.8s ease backwards;
+    }
+
+    .card img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(80%) brightness(0.7); transition: 0.5s; }
+    .card::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to top, rgba(0,0,0,0.9), transparent); }
+
+    .card-info { position: absolute; bottom: 20px; left: 20px; z-index: 2; transition: 0.5s; text-align: left; }
+    .card-title { font-size: 1.4rem; font-weight: 800; color: white; margin-bottom: 5px; }
+    .card-subtitle { font-size: 0.85rem; color: var(--gold); opacity: 0; transform: translateY(10px); transition: 0.5s; }
+
+    .card:hover { transform: translateY(-10px); border-color: var(--gold); }
+    .card:hover img { filter: grayscale(0%) brightness(1); transform: scale(1.1); }
+    .card:hover .card-subtitle { opacity: 1; transform: translateY(0); }
+
+    /* Floating News Icon */
+    .news-fab {
+        position: fixed; bottom: 30px; right: 30px;
+        width: 60px; height: 60px; background: var(--gold);
+        border-radius: 50%; display: flex; justify-content: center; align-items: center;
+        color: white; font-size: 1.5rem; cursor: pointer;
+        box-shadow: 0 5px 20px rgba(179,139,109,0.5);
+        z-index: 2000; transition: 0.3s; text-decoration: none;
+    }
+    .news-fab:hover { transform: scale(1.1); background: var(--gold-light); }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 768px) { .page-title { font-size: 2rem; } .card { width: 90%; } }
+</style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="logo"><img src="R.k.o.png" alt="Logo"></div>
+        <div class="nav-links">
+            <a href="news.html" class="btn-nav btn-news"><i class="fa-solid fa-rss"></i> Live Updates</a>
+            <a href="page1.html" class="btn-nav">Arabic Version</a>
+            <a href="end.html" class="btn-nav">the end</a>
+
+        </div>
+    </div>
+
+    <h1 class="page-title">Heroes of Palestine</h1>
+
+    <div class="gallery">
+        <div class="card" onclick="location.href='yasser_arafat.html'">
+            <img src="yas.png" alt="Yasser Arafat">
+            <div class="card-info">
+                <div class="card-title">Yasser Arafat</div>
+                <div class="card-subtitle">Symbol of Palestinian Struggle</div>
+            </div>
+        </div>
+
+        <div class="card" onclick="location.href='anas_alsharif.html'">
+            <img src="anas.png" alt="Anas Al-Sharif">
+            <div class="card-info">
+                <div class="card-title">Anas Al-Sharif</div>
+                <div class="card-subtitle">Voice of the Besieged North</div>
+            </div>
+        </div>
+
+        <div class="card" onclick="location.href='hamza_shalan.html'">
+            <img src="hamza.png" alt="Hamza Shalan">
+            <div class="card-info">
+                <div class="card-title">Hamza Shalan</div>
+                <div class="card-subtitle">A Lens Documenting Life</div>
+            </div>
+        </div>
+
+        <div class="card" onclick="location.href='shireen_abu_akleh.html'">
+            <img src="sheren.png" alt="Shireen Abu Akleh">
+            <div class="card-info">
+                <div class="card-title">Shireen Abu Akleh</div>
+                <div class="card-subtitle">Martyr of Truth</div>
+            </div>
+        </div>
+
+        <div class="card" onclick="location.href='saleh_aljafrawi.html'">
+            <img src="saleh.png" alt="Saleh Al-Jafrawi">
+            <div class="card-info">
+                <div class="card-title">Saleh Al-Jafrawi</div>
+                <div class="card-subtitle">Gaza's Eye to the World</div>
+            </div>
+        </div>
+
+        <div class="card" onclick="location.href='wael_aldahdouh.html'">
+            <img src="wa.png" alt="Wael Al-Dahdouh">
+            <div class="card-info">
+                <div class="card-title">Wael Al-Dahdouh</div>
+                <div class="card-subtitle">The Mountain of Patience</div>
+            </div>
+        </div>
+
+        <div class="card" onclick="location.href='ghassan_kanafani.html'">
+            <img src="gh.png" alt="Ghassan Kanafani">
+            <div class="card-info">
+                <div class="card-title">Ghassan Kanafani</div>
+                <div class="card-subtitle">Writer of the Resistance</div>
+            </div>
+        </div>
+
+        <div class="card" onclick="location.href='mahmoud_darwish.html'">
+            <img src="mah.png" alt="Mahmoud Darwish">
+            <div class="card-info">
+                <div class="card-title">Mahmoud Darwish</div>
+                <div class="card-subtitle">Poet of the Land and Nation</div>
+            </div>
+        </div>
+
+        <div class="card" onclick="location.href='naji_alali.html'">
+            <img src="naj.png" alt="Naji Al-Ali">
+            <div class="card-info">
+                <div class="card-title">Naji Al-Ali</div>
+                <div class="card-subtitle">Creator of Handala</div>
+            </div>
+        </div>
+
+        <div class="card" onclick="location.href='refaat_alareer.html'">
+            <img src="rf.png" alt="Refaat Alareer">
+            <div class="card-info">
+                <div class="card-title">Refaat Alareer</div>
+                <div class="card-subtitle">Martyr of the Word and Story</div>
+            </div>
+        </div>
+
+        <div class="card" onclick="location.href='razan_alnajjar.html'">
+            <img src="razan.png" alt="Razan Al-Najjar">
+            <div class="card-info">
+                <div class="card-title">Razan Al-Najjar</div>
+                <div class="card-subtitle">The Angel of Mercy</div>
+            </div>
+        </div>
+
+        <div class="card" onclick="location.href='edward_said.html'">
+            <img src="ad.png" alt="Edward Said">
+            <div class="card-info">
+                <div class="card-title">Edward Said</div>
+                <div class="card-subtitle">Global Thinker and Advocate</div>
+            </div>
+        </div>
+
+        <div class="card" onclick="location.href='rim_banna.html'">
+            <img src="rim.jpg" alt="Rim Banna">
+            <div class="card-info">
+                <div class="card-title">Rim Banna</div>
+                <div class="card-subtitle">Palestine's Sweet Voice</div>
+            </div>
+        </div>
+
+        <div class="card" onclick="location.href='leila_khaled.html'">
+            <img src="leyla.png" alt="Leila Khaled">
+            <div class="card-info">
+                <div class="card-title">Leila Khaled</div>
+                <div class="card-subtitle">Icon of the Revolution</div>
+            </div>
+        </div>
+
+    <a href="news.html" class="news-fab" title="Latest News">
+        <i class="fa-solid fa-newspaper"></i>
+    </a>
+
+</body>
+</html>

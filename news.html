@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الأخبار  - Live Updates</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<style>
+    :root {
+        --gold: #b38b6d;
+        --gold-light: #d4af7f;
+        --dark-bg: #0a0a0a;
+        --line-color: #222;
+        --glass: rgba(255, 255, 255, 0.03);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        font-family: 'Cairo', sans-serif;
+        background-color: var(--dark-bg);
+        color: white;
+        overflow-x: hidden;
+    }
+
+    .header {
+        background: rgba(10, 10, 10, 0.9);
+        backdrop-filter: blur(15px);
+        border-bottom: 1px solid rgba(179, 139, 109, 0.2);
+        position: sticky; top: 0; z-index: 1000;
+        padding: 10px 20px;
+    }
+
+    .nav-container {
+        max-width: 1200px; margin: 0 auto;
+        display: flex; justify-content: space-between; align-items: center;
+        flex-wrap: wrap; gap: 15px;
+    }
+
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    .btn-nav {
+        text-decoration: none; color: var(--gold); border: 1px solid var(--gold);
+        padding: 6px 15px; border-radius: 50px; font-size: 0.75rem; 
+        font-weight: 700; transition: 0.3s; background: transparent;
+    }
+
+    .btn-nav:hover { background: var(--gold); color: white; }
+
+    /* اللوجو */
+    .branding { display: flex; align-items: center; gap: 15px; }
+    .logo img { 
+        width: 50px; 
+        filter: drop-shadow(0 0 5px var(--gold));
+        transition: 0.3s;
+    }
+    .brand-text { font-weight: 900; color: var(--gold-light); font-size: 1.1rem; }
+
+    /* --- التايملاين --- */
+    .timeline { position: relative; max-width: 850px; margin: 50px auto; padding: 20px; }
+    .timeline::after {
+        content: ''; position: absolute; width: 2px; background: var(--line-color);
+        top: 0; bottom: 0; right: 50px;
+    }
+
+    .news-item { position: relative; margin-bottom: 60px; padding-right: 80px; animation: fadeInUp 0.6s ease; }
+    .news-dot {
+        position: absolute; right: 41px; top: 0; width: 20px; height: 20px;
+        background: var(--gold); border-radius: 50%; border: 4px solid var(--dark-bg);
+        z-index: 2; box-shadow: 0 0 15px var(--gold);
+    }
+
+    .news-content {
+        background: var(--glass); padding: 30px; border-radius: 20px;
+        border: 1px solid rgba(179, 139, 109, 0.1); position: relative;
+    }
+
+    .delete-btn {
+        position: absolute; left: 20px; top: 20px; color: #ff4444;
+        cursor: pointer; opacity: 0.5; transition: 0.3s;
+    }
+    .delete-btn:hover { opacity: 1; transform: scale(1.2); }
+
+    .news-meta { display: flex; gap: 15px; font-size: 0.8rem; color: var(--gold-light); margin-bottom: 15px; }
+    .news-province { background: var(--gold); color: black; padding: 0 10px; border-radius: 4px; font-weight: 900; }
+
+    /* النصوص المترجمة */
+    .news-title-ar { font-size: 1.4rem; font-weight: 800; margin-bottom: 5px; color: white; }
+    .news-title-en { font-size: 1.1rem; color: var(--gold-light); direction: ltr; text-align: left; margin-bottom: 15px; }
+    .news-text-ar { color: #eee; line-height: 1.8; margin-bottom: 15px; text-align: justify; }
+    .news-text-en { 
+        color: #999; direction: ltr; text-align: left; border-left: 2px solid var(--gold);
+        padding-left: 15px; font-style: italic; font-size: 0.95rem;
+    }
+
+    .fab {
+        position: fixed; bottom: 30px; left: 30px; width: 65px; height: 65px;
+        background: var(--gold); border-radius: 50%; display: flex;
+        justify-content: center; align-items: center; color: white; font-size: 1.5rem;
+        cursor: pointer; box-shadow: 0 10px 30px rgba(179, 139, 109, 0.4); z-index: 2000;
+    }
+
+    /* المودال */
+    .modal {
+        position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+        background: rgba(0,0,0,0.9); backdrop-filter: blur(10px);
+        display: none; justify-content: center; align-items: center; z-index: 3000;
+    }
+    .modal-box { background: #111; width: 95%; max-width: 500px; padding: 30px; border-radius: 30px; border: 1px solid var(--gold); }
+    .input-group { margin-bottom: 15px; }
+    .input-group label { display: block; color: var(--gold); margin-bottom: 5px; font-weight: bold; }
+    .input-group input, .input-group select, .input-group textarea {
+        width: 100%; padding: 12px; background: #1a1a1a; border: 1px solid #333; border-radius: 12px; color: white; font-family: 'Cairo';
+    }
+    .post-btn { width: 100%; padding: 15px; background: var(--gold); border: none; border-radius: 50px; color: white; font-weight: 900; cursor: pointer; }
+
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 768px) {
+        .timeline::after { right: 20px; }
+        .news-item { padding-right: 50px; }
+        .news-dot { right: 11px; }
+        .nav-container { flex-direction: column; text-align: center; }
+        .branding { order: -1; margin-bottom: 10px; }
+    }
+</style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="nav-container">
+            <div class="nav-links">
+                <a href="index.html" class="btn-nav"><i class="fa-solid fa-house"></i> الرئيسية | Home</a>
+                <a href="page1.html" class="btn-nav">المعرض (Ar)</a>
+                <a href="page1.en.html" class="btn-nav">Gallery (En)</a>
+                <a href="end.html" class="btn-nav">النهاية</a>
+            </div>
+            
+            <div class="branding">
+                <div class="brand-text">الاخبار  <i class="fa-solid fa-tower-broadcast"></i></div>
+                <div class="logo"><img src="R.k.o.png" alt="Logo"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="timeline" id="timeline"></div>
+
+    <div class="fab" onclick="openModal()"><i class="fa-solid fa-plus"></i></div>
+
+    <div class="modal" id="inputModal">
+        <div class="modal-box">
+            <h2 style="margin-bottom: 20px; text-align: center; color: var(--gold-light);">تحديث جديد</h2>
+            <div class="input-group"><label>العنوان بالعربي</label><input type="text" id="topic"></div>
+            <div class="input-group">
+                <label>المحافظة</label>
+                <select id="province">
+                    <option value="غزة">غزة</option><option value="القدس">القدس</option><option value="جنين">جنين</option><option value="نابلس">نابلس</option>
+                </select>
+            </div>
+            <div class="input-group"><label>التفاصيل بالعربي</label><textarea id="details" rows="3"></textarea></div>
+            <button class="post-btn" id="postBtn" onclick="publishNews()">نشر وترجمة الآن</button>
+            <p onclick="closeModal()" style="text-align: center; margin-top: 15px; cursor: pointer; color: #666;">إلغاء</p>
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById('inputModal');
+        const postBtn = document.getElementById('postBtn');
+
+        function openModal() { modal.style.display = 'flex'; }
+        function closeModal() { modal.style.display = 'none'; }
+
+        async function translateText(text) {
+            try {
+                const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=ar|en`);
+                const data = await res.json();
+                return data.responseData.translatedText;
+            } catch { return "Translation Error"; }
+        }
+
+        async function publishNews() {
+            const topic = document.getElementById('topic').value;
+            const province = document.getElementById('province').value;
+            const details = document.getElementById('details').value;
+            if (!topic || !details) return alert("يرجى تعبئة كافة الحقول");
+
+            postBtn.disabled = true; postBtn.innerText = "جاري الترجمة والنشر...";
+
+            const topicEn = await translateText(topic);
+            const detailsEn = await translateText(details);
+
+            const newsObj = { id: Date.now(), topic, topicEn, province, details, detailsEn, date: new Date().toLocaleString('ar-EG') };
+            let feed = JSON.parse(localStorage.getItem('palNewsLiveV3')) || [];
+            feed.unshift(newsObj);
+            localStorage.setItem('palNewsLiveV3', JSON.stringify(feed));
+
+            postBtn.disabled = false; postBtn.innerText = "نشر وترجمة الآن";
+            document.getElementById('topic').value = '';
+            document.getElementById('details').value = '';
+            closeModal(); renderTimeline();
+        }
+
+        function deleteNews(id) {
+            if(confirm("هل تريد حذف هذا التحديث؟")) {
+                let feed = JSON.parse(localStorage.getItem('palNewsLiveV3')) || [];
+                feed = feed.filter(item => item.id !== id);
+                localStorage.setItem('palNewsLiveV3', JSON.stringify(feed));
+                renderTimeline();
+            }
+        }
+
+        function renderTimeline() {
+            const container = document.getElementById('timeline');
+            const feed = JSON.parse(localStorage.getItem('palNewsLiveV3')) || [];
+            container.innerHTML = feed.length ? '' : '<p style="text-align:center;color:#444;margin-top:100px;">لا توجد تحديثات حالياً.</p>';
+            
+            feed.forEach(item => {
+                container.innerHTML += `
+                <div class="news-item">
+                    <div class="news-dot"></div>
+                    <div class="news-content">
+                        <i class="fa-solid fa-trash-can delete-btn" onclick="deleteNews(${item.id})"></i>
+                        <div class="news-meta"><span class="news-province">${item.province}</span> <span>${item.date}</span></div>
+                        <h3 class="news-title-ar">${item.topic}</h3>
+                        <h4 class="news-title-en">${item.topicEn}</h4>
+                        <p class="news-text-ar">${item.details}</p>
+                        <p class="news-text-en">${item.detailsEn}</p>
+                    </div>
+                </div>`;
+            });
+        }
+        window.onload = renderTimeline;
+    </script>
+</body>
+</html>
